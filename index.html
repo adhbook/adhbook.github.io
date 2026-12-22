@@ -71,6 +71,16 @@
   .toolkit span { color:var(--ink-2); font-size:15px; }
   .tbc { font-style:italic; }
 
+
+  /* Sticky section menu */
+  nav.menu { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--rule); }
+  nav.menu ul { list-style:none; margin:0 auto; padding:0 28px; max-width:860px; display:flex; gap:28px; flex-wrap:wrap; }
+  nav.menu a { display:block; padding:14px 0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); text-decoration:none; border-bottom:2px solid transparent; }
+  nav.menu a:hover { border-bottom-color:var(--accent); }
+  section[id] { scroll-margin-top:60px; }
+  @media (max-width:700px) { nav.menu ul { gap:18px; padding:0 18px; } nav.menu a { font-size:12px; } }
+  @media print { nav.menu { display:none; } }
+
   footer { background:var(--navy); color:#d6e2f0; margin-top:60px; }
   footer .page { padding-top:26px; padding-bottom:26px; font-family:system-ui,sans-serif; font-size:13px; }
   footer p { margin:0; }
@@ -92,6 +102,7 @@
     section, figure, tr { break-inside:avoid; }
     footer { background:#fff; color:var(--ink-2); }
   }
+  .subtitle { margin:6px 0 0; font-style:italic; font-size:19px; opacity:.9; }
 </style>
 </head>
 <body>
@@ -115,6 +126,7 @@
   <div class="masthead-inner">
     <p class="series">Natural Language Processing Book Series</p>
     <h1>Arabic Digital Humanities</h1>
+    <p class="subtitle">Handbook of Generative AI in Humanities and Social Sciences</p>
     <p class="editors">
       <span class="editors-label">Editors</span>
       <span class="name">Mustafa Jarrar</span>
@@ -125,6 +137,15 @@
   </div>
 </header>
 
+<nav class="menu" aria-label="Sections">
+  <ul>
+    <li><a href="#chapters">Chapters</a></li>
+    <li><a href="#review">Deadlines</a></li>
+    <li><a href="#workshop">Workshop</a></li>
+    <li><a href="#toolkit">For Authors</a></li>
+  </ul>
+</nav>
+
 <main class="page">
 
   <section id="about">
@@ -132,13 +153,14 @@
     <div class="rule"></div>
     <div class="intro-card">
       <p class="lead">This volume brings together research on Arabic in the age of artificial intelligence, from language resources and large language models to digital heritage, social media, education and governance.</p>
-      <p>Arabic Digital Humanities is designed for graduate students, researchers and professionals who work where computational methods meet the humanities. Each chapter is written as an accessible introduction: it explains concepts before techniques and assumes no technical background.</p>
-      <p>The chapters examine what the Arabic language and its cultural record require from computational tools, including morphology, dialectal variation, orthographic diversity and the digitization of manuscripts. They also ask how AI systems shape public discourse, teaching, translation and the regulation of technology in the region.</p>
+      <p>Arabic Digital Humanities is an edited handbook for graduate students, researchers and professionals who work where computational methods meet the humanities. As a handbook, it surveys the field: each chapter maps the topic, the key work and the open questions, so that readers can orient themselves quickly.</p>
+      <p>The philosophy of the book is that a handbook should teach. Each chapter gives the state of the art for someone entering the topic, not the frontier of research: its datasets, tools, main researchers and online resources. It guides readers step by step through the elements of the field, defines its terms, and suits early-career researchers and classroom reading. It assumes no technical background and reports no new research results.</p>
+      <p>The chapters examine what the Arabic language and its cultural record require from computational tools, including morphology, dialectal variation, orthographic diversity and the digitization of manuscripts. They also ask how AI systems shape public discourse, teaching, translation and the regulation of technology in the region. Taken together, the handbook gives readers a working map of Arabic digital humanities.</p>
     </div>
   </section>
 
   <section id="chapters">
-    <h2>Contents</h2>
+    <h2>Chapters</h2>
     <div class="rule"></div>
 
     <details open>
@@ -223,59 +245,70 @@
       <thead><tr><th>Date</th><th>Stage</th></tr></thead>
       <tbody>
         <tr>
-          <td class="date">6 April 2026</td>
+          <td class="date">June 2025</td>
+          <td><strong>Initial call for chapters</strong><span class="sub">Leading authors were invited to write specific chapters and to submit a proposed title and a very short abstract.</span></td>
+        </tr>
+        <tr>
+          <td class="date">December 2025</td>
+          <td><strong>Review, round 1</strong><span class="sub">The editors reviewed the submitted abstracts and gave feedback to the authors.</span></td>
+        </tr>
+        <tr>
+          <td class="date">February 2026</td>
+          <td><strong>Review, round 2</strong><span class="sub">The editors conducted the second revision.</span></td>
+        </tr>
+        <tr>
+          <td class="date">March 2026</td>
           <td><strong>Book proposal submitted</strong><span class="sub">Submitted to John Benjamins, Natural Language Processing Book Series.</span></td>
         </tr>
         <tr>
-          <td class="date">12 June 2026</td>
-          <td><strong>Book proposal accepted</strong><span class="sub">The publisher accepted the proposal.</span></td>
-        </tr>
-        <tr>
-          <td class="date">To be confirmed</td>
-          <td><strong>Abstract review, round 1 and round 2</strong><span class="sub">Abstracts reviewed twice by the editors before chapters are invited in full.</span></td>
-        </tr>
-        <tr>
-          <td class="date">15 October 2026<br>extended to 20 November 2026</td>
-          <td><strong>Initial chapter submission</strong><span class="sub">Authors submit initial chapters.</span></td>
+          <td class="date">June 2026</td>
+          <td><strong>Book proposal accepted</strong><span class="sub">The publisher accepted the proposal, and the contract was signed.</span></td>
         </tr>
         <tr>
           <td class="date">November 2026</td>
-          <td><strong>Editorial feedback</strong><span class="sub">The editors give written feedback to each author.</span></td>
+          <td><strong>Initial chapter submission</strong><span class="sub">Authors submitted initial chapters outlining the core elements of each chapter: its organisation, core sections, examples, and the topics it covers.</span></td>
+        </tr>
+        <tr>
+          <td class="date">November 2026</td>
+          <td><strong>Editorial feedback</strong><span class="sub">The editors gave written feedback to the authors.</span></td>
         </tr>
         <tr>
           <td class="date">15 December 2026</td>
           <td><strong>Authors’ workshop, Doha</strong><span class="sub">Chapters discussed with contributors. See the workshop section below.</span></td>
         </tr>
         <tr>
-          <td class="date">January 2027</td>
-          <td><strong>Editors’ review of workshop outcomes</strong><span class="sub">The editors agree on the revisions to be requested from authors.</span></td>
-        </tr>
-        <tr>
-          <td class="date">15 February 2027<br>(proposed)</td>
+          <td class="date">20 February 2027</td>
           <td><strong>Revised chapters due</strong><span class="sub">Revised chapters are sent to the editors.</span></td>
         </tr>
         <tr>
           <td class="date">1 to 31 March 2027</td>
           <td>
-            <strong>Anonymous, double-blind peer review</strong>
-            <span class="sub">Each chapter is assessed against six criteria and receives one recommendation: Accept with minor revision, Accept with major revision, or Reject.</span>
+            <strong>Double-blind peer review</strong>
+            <span class="sub">Each chapter is assessed against six criteria and receives one recommendation: Accept, Accept with minor revision, Accept with major revision, or Reject.</span>
             <ol class="criteria">
-              <li>Novelty of applying Arabic NLP to the topic</li>
-              <li>Novelty of the knowledge organization of the topic</li>
-              <li>Technical soundness of the chapter</li>
-              <li>Teachability and educational value</li>
-              <li>Coverage and state of the art of the topic</li>
+              <li>Novelty of the synthesis and organization of the field</li>
+              <li>Scholarly rigor and depth of critical analysis, including coverage of the entry-level state of the art: datasets, tools, key researchers and resources</li>
+              <li>Scholarly value of the synthesis: new frameworks, taxonomies, comparisons or resources</li>
+              <li>Teachability for readers new to the topic, including examples, tutorials and resources readers can use</li>
+              <li>Focus on what is specific to Arabic</li>
+              <li>Technical soundness and accuracy of the chapter</li>
+              <li>Identification of open problems, limitations and research directions</li>
+              <li>Clarity and quality of the writing: structure, flow and language</li>
               <li>Consistency with the other chapters in the book</li>
             </ol>
           </td>
         </tr>
         <tr>
           <td class="date">End of April 2027</td>
-          <td><strong>Camera-ready chapters submitted</strong><span class="sub">Final chapters after peer review, ready for typesetting.</span></td>
+          <td><strong>Revised chapters submitted</strong><span class="sub">Chapters revised after peer review are submitted to the publisher.</span></td>
         </tr>
         <tr>
           <td class="date">1 May to 30 June 2027</td>
-          <td><strong>Publisher review</strong><span class="sub">The publisher arranges external scientific and editorial review. Reviewer identities are not published.</span></td>
+          <td><strong>Single-blind publisher review</strong><span class="sub">The publisher arranges external scientific and editorial review. Reviewer identities are not published.</span></td>
+        </tr>
+        <tr>
+          <td class="date">To be confirmed</td>
+          <td><strong>Camera-ready chapters submitted</strong><span class="sub">Final chapters after the publisher review, ready for typesetting.</span></td>
         </tr>
         <tr>
           <td class="date">End of 2027</td>
@@ -292,24 +325,18 @@
     <p>The authors’ workshop brought contributors together at Hamad Bin Khalifa University to discuss their chapters in relation to the whole volume. Chapters were presented in two parallel rooms, with respondents and open discussion, followed by a plenary session on cross-references and editorial decisions.</p>
     <p>Several contributors joined online. The discussions will inform the revisions that authors make before the next stage of the review procedure.</p>
 
+    <p class="small"><strong>Programme:</strong> link to be added.</p>
+
     <div class="gallery">
       <figure>
-        <div class="plate"><img src="assets/workshop-1.jpg" alt="Authors' workshop, Doha, 15 December 2026" onerror="this.parentNode.textContent='Photograph to be added'"></div>
-        <figcaption>Plenary session</figcaption>
-      </figure>
-      <figure>
-        <div class="plate"><img src="assets/workshop-2.jpg" alt="Room discussion during the authors' workshop" onerror="this.parentNode.textContent='Photograph to be added'"></div>
-        <figcaption>Room discussion</figcaption>
-      </figure>
-      <figure>
-        <div class="plate"><img src="assets/workshop-3.jpg" alt="Editors and contributors at the authors' workshop" onerror="this.parentNode.textContent='Photograph to be added'"></div>
-        <figcaption>Editors and contributors</figcaption>
+        <div class="plate"><img src="assets/workshop-1.jpg" alt="Participants at the authors' workshop, Doha, 15 December 2026" onerror="this.parentNode.textContent='Photograph to be added'"></div>
+        <figcaption>Workshop participants</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="toolkit">
-    <h2>Author Toolkit</h2>
+    <h2>For Authors</h2>
     <div class="rule"></div>
     <ul class="toolkit">
       <li>
@@ -327,6 +354,10 @@
       <li>
         <strong>Questions about chapters</strong>
         <span>Please contact the editors.</span>
+      </li>
+      <li>
+        <strong>Further links for authors</strong>
+        <span class="tbc">Links to be added.</span>
       </li>
     </ul>
   </section>
