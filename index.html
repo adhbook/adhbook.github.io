@@ -40,9 +40,9 @@
   summary .title { font-size:18px; flex:1; color:var(--ink); }
   summary .toggle { font-family:system-ui,sans-serif; color:var(--accent); font-size:20px; line-height:1; }
   ol.chapters { list-style:none; margin:0; padding:2px 20px 14px 98px; }
-  ol.chapters li { display:grid; grid-template-columns:34px 1fr; gap:8px; padding:7px 0; border-top:1px solid var(--rule); }
+  ol.chapters li { display:grid; grid-template-columns:88px 1fr; gap:8px; padding:7px 0; border-top:1px solid var(--rule); }
   ol.chapters li:first-child { border-top:0; }
-  ol.chapters .n { font-family:system-ui,sans-serif; font-size:14px; color:var(--accent); padding-top:2px; }
+  ol.chapters .n { font-family:system-ui,sans-serif; font-size:14px; color:var(--accent); padding-top:2px; white-space:nowrap; }
 
   .intro-card { border-left:3px solid var(--accent); padding:4px 0 4px 20px; }
 
@@ -72,13 +72,12 @@
   .tbc { font-style:italic; }
 
 
-  /* Sticky section menu */
-  nav.menu { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--rule); }
-  nav.menu ul { list-style:none; margin:0 auto; padding:0 28px; max-width:860px; display:flex; gap:28px; flex-wrap:wrap; }
-  nav.menu a { display:block; padding:14px 0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); text-decoration:none; border-bottom:2px solid transparent; }
-  nav.menu a:hover { border-bottom-color:var(--accent); }
-  section[id] { scroll-margin-top:60px; }
-  @media (max-width:700px) { nav.menu ul { gap:18px; padding:0 18px; } nav.menu a { font-size:12px; } }
+  /* Sticky section menu: a clear navy bar with labelled buttons */
+  nav.menu { position:sticky; top:0; z-index:10; background:var(--navy); box-shadow:0 2px 6px rgba(0,0,0,.15); }
+  nav.menu .menu-list { list-style:none; margin:0 auto; padding:8px 20px; max-width:860px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  nav.menu a { display:block; padding:9px 18px; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:15px; font-weight:600; color:#fff; text-decoration:none; background:rgba(255,255,255,.12); border-radius:4px; }
+  nav.menu a:hover, nav.menu a:focus-visible { background:#fff; color:var(--navy); outline:none; }
+  @media (max-width:700px) { nav.menu a { font-size:14px; padding:8px 12px; } }
   @media print { nav.menu { display:none; } }
 
   footer { background:var(--navy); color:#d6e2f0; margin-top:60px; }
@@ -103,6 +102,9 @@
     footer { background:#fff; color:var(--ink-2); }
   }
   .subtitle { margin:6px 0 0; font-style:italic; font-size:19px; opacity:.9; }
+  .guidelines { margin:6px 0 0; padding-left:20px; font-size:15px; }
+  .guidelines li { margin-bottom:6px; }
+.corr { display:block; font-size:14px; opacity:.75; margin-top:3px; }
 </style>
 </head>
 <body>
@@ -129,16 +131,16 @@
     <p class="subtitle">Handbook of Generative AI in Humanities and Social Sciences</p>
     <p class="editors">
       <span class="editors-label">Editors</span>
-      <span class="name">Mustafa Jarrar</span>
-      <span class="name">Georgios Mikros</span>
-      <span class="name">Amal Haddad Haddad</span>
+      <span class="name"><a href="https://www.linkedin.com/in/jarrar/" target="_blank" rel="noopener">Mustafa Jarrar</a></span>
+      <span class="name"><a href="https://www.linkedin.com/in/george-mikros-b925101a/" target="_blank" rel="noopener">Georgios Mikros</a></span>
+      <span class="name"><a href="https://www.linkedin.com/in/amal-haddad-8ab88711b/" target="_blank" rel="noopener">Amal Haddad Haddad</a></span>
     </p>
     <p class="publisher">Published by <a href="https://benjamins.com/" target="_blank" rel="noopener">John Benjamins Publishing Company</a></p>
   </div>
 </header>
 
 <nav class="menu" aria-label="Sections">
-  <ul>
+  <ul class="menu-list">
     <li><a href="#chapters">Chapters</a></li>
     <li><a href="#review">Deadlines</a></li>
     <li><a href="#workshop">Workshop</a></li>
@@ -154,7 +156,7 @@
     <div class="intro-card">
       <p class="lead">This volume brings together research on Arabic in the age of artificial intelligence, from language resources and large language models to digital heritage, social media, education and governance.</p>
       <p>Arabic Digital Humanities is an edited handbook for graduate students, researchers and professionals who work where computational methods meet the humanities. As a handbook, it surveys the field: each chapter maps the topic, the key work and the open questions, so that readers can orient themselves quickly.</p>
-      <p>The philosophy of the book is that a handbook should teach. Each chapter gives the state of the art for someone entering the topic, not the frontier of research: its datasets, tools, main researchers and online resources. It guides readers step by step through the elements of the field, defines its terms, and suits early-career researchers and classroom reading. It assumes no technical background and reports no new research results.</p>
+      <p>The philosophy of the book is that a handbook should teach. Each chapter gives the state of the art for someone entering the topic, not the frontier of research: its datasets, tools, main researchers and online resources. It guides readers step by step through the elements of the field, defines its terms, and suits early-career researchers and classroom reading. It assumes no technical computing background, so readers from digital humanities can still use the book. The chapters are primarily a pedagogical synthesis of the field, though original worked examples and illustrative analyses appear where they serve that aim.</p>
       <p>The chapters examine what the Arabic language and its cultural record require from computational tools, including morphology, dialectal variation, orthographic diversity and the digitization of manuscripts. They also ask how AI systems shape public discourse, teaching, translation and the regulation of technology in the region. Taken together, the handbook gives readers a working map of Arabic digital humanities.</p>
     </div>
   </section>
@@ -162,78 +164,79 @@
   <section id="chapters">
     <h2>Chapters</h2>
     <div class="rule"></div>
+    <p class="small">Titles, order and authors are provisional, and chapters are subject to final acceptance.</p>
 
     <details open>
       <summary><span class="part">Chapter 1</span><span class="title">Introduction</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">1</span><span>The Digital Transformation of the MENA Region</span></li>
+        <li><span class="n">Chapter 1</span><span>The Digital Transformation of the MENA Region</span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 1</span><span class="title">Foundations of Arabic NLP and Language Resources</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">2</span><span>Arabic Lexicographic Resources</span></li>
-        <li><span class="n">3</span><span>Annotation of Arabic Dialects</span></li>
-        <li><span class="n">4</span><span>Advancing Arabic Natural Language Processing: Text Mining from Classical NLP Pipelines to Large Language Models</span></li>
+<li><span class="n">Chapter 2</span><span>Arabic Lexicographic Resources<span class="corr">Corresponding author: Amal Haddad Haddad</span></span></li>
+<li><span class="n">Chapter 3</span><span>Annotation of Arabic Dialects<span class="corr">Corresponding author: Diyam Akra</span></span></li>
+<li><span class="n">Chapter 4</span><span>Advancing Arabic Natural Language Processing: Text Mining from Classical NLP Pipelines to Large Language Models<span class="corr">Corresponding author: Khaled Shaalan</span></span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 2</span><span class="title">Arabic Large Language Models</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">5</span><span>Large Language Models</span></li>
-        <li><span class="n">6</span><span>Hallucination in Large Language Models for Arabic: When Fluent Text Is Not Necessarily True</span></li>
+<li><span class="n">Chapter 5</span><span>Large Language Models<span class="corr">Corresponding author: Mohammed A Khalilia</span></span></li>
+<li><span class="n">Chapter 6</span><span>Multimodal AI in Arabic Digital Humanities<span class="corr">Corresponding author: Tharindu Ranasinghe</span></span></li>
+<li><span class="n">Chapter 7</span><span>Hallucination in Large Language Models for Arabic: When Fluent Text Is Not Necessarily True<span class="corr">Corresponding author: Hamza Luqman</span></span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 3</span><span class="title">NLP Methods and Applications for Arabic</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">7</span><span>Arabic Information Extraction: Methods, Resources, and Emerging Directions</span></li>
-        <li><span class="n">8</span><span>Authorship Attribution in Arabic: From Stylometric Methods to Large Language Models</span></li>
-        <li><span class="n">9</span><span>Arabic Financial NLP</span></li>
-        <li><span class="n">10</span><span>Proverbs in the Computational Treatment of Arabic</span></li>
-        <li><span class="n">11</span><span>Machine Translation for Arabic and Arabic Dialects</span></li>
+<li><span class="n">Chapter 8</span><span>Arabic Information Extraction: Methods, Resources, and Emerging Directions<span class="corr">Corresponding author: Alaa Aljabari</span></span></li>
+<li><span class="n">Chapter 9</span><span>Authorship Attribution in Arabic: From Stylometric Methods to Large Language Models<span class="corr">Corresponding author: Georgios Mikros</span></span></li>
+<li><span class="n">Chapter 10</span><span>Arabic Financial NLP<span class="corr">Corresponding author: Mahmoud El-Haj</span></span></li>
+<li><span class="n">Chapter 11</span><span>Proverbs in the Computational Treatment of Arabic<span class="corr">Corresponding author: Muhammad Abdul-Mageed</span></span></li>
+<li><span class="n">Chapter 12</span><span>Machine Translation for Arabic and Arabic Dialects<span class="corr">Corresponding author: Jihad Rbaiti</span></span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 4</span><span class="title">Social Media Analysis</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">12</span><span>Countering Fake News, Bias, and Propaganda: Tools and Strategies in Arabic Media</span></li>
-        <li><span class="n">13</span><span>Propaganda and Social Media Analyses</span></li>
-        <li><span class="n">14</span><span>Hate Speech Detection in Arabic: Concepts, Resources, and Practical Approaches for Digital Humanities</span></li>
-        <li><span class="n">15</span><span>Computational Methods for Studying Online Polarization: An Arabic Social Media Case Study</span></li>
-        <li><span class="n">16</span><span>Sentiment Analysis for Arabic</span></li>
+<li><span class="n">Chapter 13</span><span>Countering Fake News, Bias, and Propaganda: Tools and Strategies in Arabic Media<span class="corr">Corresponding author: Samhaa R. El-Beltagy</span></span></li>
+<li><span class="n">Chapter 14</span><span>Propaganda and Social Media Analyses<span class="corr">Corresponding author: Marc Owen Jones</span></span></li>
+<li><span class="n">Chapter 15</span><span>Hate Speech Detection in Arabic: Concepts, Resources, and Practical Approaches for Digital Humanities<span class="corr">Corresponding author: Wajdi Zaghouani</span></span></li>
+<li><span class="n">Chapter 16</span><span>Sentiment Analysis for Arabic<span class="corr">Corresponding author: Maram Alharbi</span></span></li>
+<li><span class="n">Chapter 17</span><span>Computational Methods for Studying Online Polarization: An Arabic Social Media Case Study<span class="corr">Corresponding author: Youssef Al Hariri</span></span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 5</span><span class="title">AI in Education and Assessment</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">17</span><span>Generative AI in Higher Education in the MENA Region: A Maturity-Based Perspective</span></li>
-        <li><span class="n">18</span><span>Teaching Arabic Digital Humanities with AI: Source Criticism, Scaffolding, and Classroom Practice</span></li>
-        <li><span class="n">19</span><span>Arabic Automated Essay Scoring: State of the Art, Challenges, and Roadmap</span></li>
+<li><span class="n">Chapter 18</span><span>Generative AI in Higher Education in the MENA Region: A Maturity-Based Perspective<span class="corr">Corresponding author: Ismail Berrada</span></span></li>
+<li><span class="n">Chapter 19</span><span>Teaching Arabic Digital Humanities with AI: Source Criticism, Scaffolding, and Classroom Practice<span class="corr">Corresponding author: Saad Ezzini</span></span></li>
+<li><span class="n">Chapter 20</span><span>Arabic Automated Essay Scoring: State of the Art, Challenges, and Roadmap<span class="corr">Corresponding author: Tamer Elsayed</span></span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 6</span><span class="title">Cultural Heritage, Digital Libraries, and Multimodal AI</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">20</span><span>Non-Latin Scripts and AI in Digital Libraries: Cultural Challenges from the Digital Maktaba Project</span></li>
-        <li><span class="n">21</span><span>Information Extraction from Medieval Manuscripts</span></li>
-        <li><span class="n">22</span><span>Multimodal AI in Arabic Digital Humanities</span></li>
+<li><span class="n">Chapter 21</span><span>Non-Latin Scripts and AI in Digital Libraries: Cultural Challenges from the Digital Maktaba Project<span class="corr">Corresponding author: Riccardo Amerigo Vigliermo</span></span></li>
+<li><span class="n">Chapter 22</span><span>Information Extraction from Medieval Manuscripts<span class="corr">Corresponding author: Karim El Haff</span></span></li>
       </ol>
     </details>
 
     <details>
       <summary><span class="part">Part 7</span><span class="title">Ethics, Governance, and Professional Practice</span><span class="toggle">+</span></summary>
       <ol class="chapters">
-        <li><span class="n">23</span><span>Digital Media Archiving, Accountability, and Public Oversight</span></li>
-        <li><span class="n">24</span><span>Shadowbanning Palestine: The Politics of Online Censorship and Media Activism</span></li>
-        <li><span class="n">25</span><span>AI Regulation in MENA</span></li>
-        <li><span class="n">26</span><span>Reshaping Translation Roles in Human–AI Workflows</span></li>
+<li><span class="n">Chapter 23</span><span>Digital Media Archiving, Accountability, and Public Oversight<span class="corr">Corresponding author: Alexei S. Abrahams</span></span></li>
+<li><span class="n">Chapter 24</span><span>Shadowbanning Palestine: The Politics of Online Censorship and Media Activism<span class="corr">Corresponding author: Ahmad Qadi</span></span></li>
+<li><span class="n">Chapter 25</span><span>AI Regulation in the MENA Region: A Comparative Assessment in Global Perspective<span class="corr">Corresponding author: Georgios Dimitropoulos</span></span></li>
+<li><span class="n">Chapter 26</span><span>Reshaping Translation Roles in Human–AI Workflows<span class="corr">Corresponding author: Khadidja Merakchi</span></span></li>
       </ol>
     </details>
   </section>
@@ -283,8 +286,8 @@
         <tr>
           <td class="date">1 to 31 March 2027</td>
           <td>
-            <strong>Double-blind peer review</strong>
-            <span class="sub">Each chapter is assessed against six criteria and receives one recommendation: Accept, Accept with minor revision, Accept with major revision, or Reject.</span>
+            <strong>Single-blind peer review</strong>
+            <span class="sub">Each chapter is assessed against nine criteria and receives one recommendation: Accept, Accept with minor revision, Accept with major revision, or Reject.</span>
             <ol class="criteria">
               <li>Novelty of the synthesis and organization of the field</li>
               <li>Scholarly rigor and depth of critical analysis, including coverage of the entry-level state of the art: datasets, tools, key researchers and resources</li>
@@ -322,7 +325,7 @@
     <h2>Authors’ Workshop</h2>
     <div class="rule"></div>
     <p class="small"><strong>Doha, Qatar · 15 December 2026</strong></p>
-    <p>The authors’ workshop brought contributors together at Hamad Bin Khalifa University to discuss their chapters in relation to the whole volume. Chapters were presented in two parallel rooms, with respondents and open discussion, followed by a plenary session on cross-references and editorial decisions.</p>
+    <p>The authors’ workshop brought contributors together at Hamad Bin Khalifa University to discuss their chapters in relation to the whole volume. Twenty-two chapters were discussed. Chapters were presented in two parallel rooms, with respondents and open discussion, followed by a plenary session on cross-references and editorial decisions.</p>
     <p>Several contributors joined online. The discussions will inform the revisions that authors make before the next stage of the review procedure.</p>
 
     <p class="small"><strong>Programme:</strong> link to be added.</p>
@@ -341,7 +344,7 @@
     <ul class="toolkit">
       <li>
         <strong>Manuscript guidelines (APA style)</strong>
-        <span>Formatting and reference conventions for the series. <span class="tbc">Link to be added.</span></span>
+        <span>Formatting and reference conventions for the series. <a href="https://benjamins.com/downloads/guidelines/jb-guidelines-book-manuscript.pdf" target="_blank" rel="noopener">Book manuscript guidelines (PDF)</a> and <a href="https://benjamins.com/downloads/guidelines/jb-references-apa.pdf" target="_blank" rel="noopener">APA reference style (PDF)</a>.</span>
       </li>
       <li>
         <strong>Publisher series page</strong>
@@ -351,14 +354,14 @@
         <strong>Volume page at the publisher</strong>
         <span class="tbc">Link to be added when the volume page is live.</span>
       </li>
-      <li>
-        <strong>Questions about chapters</strong>
-        <span>Please contact the editors.</span>
-      </li>
-      <li>
-        <strong>Further links for authors</strong>
-        <span class="tbc">Links to be added.</span>
-      </li>
+    </ul>
+    <p class="small"><strong>Our author guidelines</strong></p>
+    <ul class="guidelines">
+      <li>Manuscripts are 7,000 words, including references.</li>
+      <li>Exercises are highly recommended.</li>
+      <li>Each chapter includes 10 to 20 glossary terms.</li>
+      <li>Refer to and cite other chapters of the volume where topics overlap, to avoid unnecessary repetition.</li>
+      <li><strong>Digital companion:</strong> Notebooks, code, teaching resources and permitted datasets are shared in the volume's GitHub organisation. Authors will be asked to share their GitHub account or add these materials there.</li>
     </ul>
   </section>
 
